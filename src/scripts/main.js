@@ -9,8 +9,8 @@ import { supabase } from '../lib/supabase.js'
 // Example: <i data-lucide="arrow-right"></i>
 //
 // To keep bundle small, import only the icons this project uses:
-import { createIcons, ArrowRight, ChevronDown, X, Menu, Check } from 'lucide'
-createIcons({ icons: { ArrowRight, ChevronDown, X, Menu, Check } })
+import { createIcons, ArrowRight, ChevronDown, X, Menu, Check, MapPin, Clock, Phone } from 'lucide'
+createIcons({ icons: { ArrowRight, ChevronDown, X, Menu, Check, MapPin, Clock, Phone } })
 // Add icons here as you use them. Full list: lucide.dev/icons
 // import { Plus, Search, User, ... } from 'lucide'
 

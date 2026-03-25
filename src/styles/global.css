@@ -4,4 +4,8 @@
   body {
     font-family: 'Inter', system-ui, sans-serif;
   }
+
+  .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
 }

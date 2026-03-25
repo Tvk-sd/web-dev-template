@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro'
+
+// Edit these sections and items to match your actual menu
+const menu = [
+  {
+    section: 'Starters',
+    items: [
+      { name: 'Burrata & Heirloom Tomato', description: 'Creamy burrata, seasonal tomatoes, basil oil, flaked sea salt.', price: '$18' },
+      { name: 'Chicken Liver Parfait', description: 'Toasted sourdough, cornichons, shallot jam.', price: '$16' },
+      { name: 'Soup of the Day', description: 'Ask your server — changes with the season.', price: '$12' },
+      { name: 'Oysters (half dozen)', description: 'Freshly shucked, mignonette, lemon.', price: '$24' },
+    ],
+  },
+  {
+    section: 'Mains',
+    items: [
+      { name: 'Pan-Seared Duck Breast', description: 'Confit leg, cherry jus, roasted root vegetables, watercress.', price: '$38' },
+      { name: 'Grilled Whole Sea Bass', description: 'Brown butter, capers, samphire, new potatoes.', price: '$42' },
+      { name: 'Mushroom Risotto', description: 'Wild mushrooms, aged Parmesan, truffle oil, chive.', price: '$28' },
+      { name: 'Grass-Fed Beef Fillet', description: '8oz fillet, bordelaise, pomme purée, green beans.', price: '$52' },
+      { name: 'Lamb Rump', description: 'Slow-cooked, rosemary jus, white bean cassoulet.', price: '$44' },
+    ],
+  },
+  {
+    section: 'Desserts',
+    items: [
+      { name: 'Chocolate Fondant', description: 'Warm dark chocolate, salted caramel, vanilla bean ice cream.', price: '$14' },
+      { name: 'Lemon Tart', description: 'Crisp pastry, lemon curd, Italian meringue.', price: '$12' },
+      { name: 'Selection of Cheeses', description: 'Three cheeses, quince, walnut bread, grapes.', price: '$18' },
+      { name: 'Crème Brûlée', description: 'Classic vanilla, seasonal fruit.', price: '$11' },
+    ],
+  },
+  {
+    section: 'Drinks',
+    items: [
+      { name: 'House Red', description: 'Ask your server for today\'s selection.', price: '$12 / glass' },
+      { name: 'House White', description: 'Ask your server for today\'s selection.', price: '$12 / glass' },
+      { name: 'Sparkling Water', description: '750ml', price: '$6' },
+      { name: 'Soft Drinks', description: 'Cola, lemonade, orange juice.', price: '$4' },
+    ],
+  },
+]
+---
+
+<Base
+  title="Menu — The Restaurant"
+  description="Our full menu, updated seasonally. Starters, mains, desserts, and drinks."
+>
+
+  <!-- ─── Header ────────────────────────────────────────────────────────── -->
+  <section class="bg-stone-900 text-white py-20 px-6 text-center">
+    <p class="text-stone-400 text-sm tracking-widest uppercase mb-3">Seasonal menus</p>
+    <h1 class="font-serif text-5xl font-bold">Our Menu</h1>
+    <p class="text-stone-400 mt-4 text-sm">Updated weekly. Dietary requirements? Just ask.</p>
+  </section>
+
+  <!-- ─── Menu Sections ─────────────────────────────────────────────────── -->
+  <main class="max-w-3xl mx-auto px-6 py-20 space-y-20">
+
+    {menu.map((section) => (
+      <section>
+        <h2 class="font-serif text-3xl font-bold border-b border-stone-200 pb-4 mb-8">
+          {section.section}
+        </h2>
+        <div class="space-y-6">
+          {section.items.map((item) => (
+            <div class="flex items-start justify-between gap-8">
+              <div>
+                <h3 class="font-semibold text-stone-900">{item.name}</h3>
+                <p class="text-stone-500 text-sm mt-1 leading-relaxed">{item.description}</p>
+              </div>
+              <span class="font-semibold text-stone-700 whitespace-nowrap shrink-0">{item.price}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <!-- ─── Dietary notes ─────────────────────────────────────────────── -->
+    <div class="bg-stone-100 rounded-2xl p-8 text-sm text-stone-600 leading-relaxed">
+      <p class="font-semibold text-stone-800 mb-2">Dietary requirements</p>
+      <p>
+        We cater for vegetarian, vegan, gluten-free, and most other dietary needs.
+        Please let your server know when you arrive or when booking. Allergen
+        information is available on request.
+      </p>
+    </div>
+  </main>
+
+  <!-- ─── CTA ───────────────────────────────────────────────────────────── -->
+  <section class="bg-stone-900 text-white py-16 px-6 text-center">
+    <h2 class="font-serif text-3xl font-bold mb-4">Ready to dine?</h2>
+    <p class="text-stone-400 mb-8">Book your table online or give us a call.</p>
+    <a
+      href="/#reservations"
+      class="inline-block bg-white text-stone-900 px-8 py-3 rounded-full font-semibold hover:bg-stone-100 transition-colors"
+    >
+      Reserve a Table
+    </a>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────────────────────────── -->
+  <footer class="border-t border-stone-200 py-10 px-6 text-center text-stone-400 text-sm">
+    <p class="font-serif text-stone-900 text-lg mb-2">The Restaurant</p>
+    <p>123 Main Street, Your City &nbsp;·&nbsp; (555) 000-0000 &nbsp;·&nbsp; hello@therestaurant.com</p>
+    <p class="mt-4">&copy; {new Date().getFullYear()} The Restaurant. All rights reserved.</p>
+  </footer>
+
+</Base>
