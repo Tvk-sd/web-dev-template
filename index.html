@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Name</title>
+  </head>
+  <body class="bg-white text-gray-900 antialiased">
+
+    <!-- ─── Nav ─────────────────────────────────────────────────────────────── -->
+    <nav class="border-b border-gray-100 px-6 py-4 flex items-center justify-between">
+      <span class="font-semibold text-lg">Project Name</span>
+      <div class="flex gap-4 text-sm text-gray-500">
+        <a href="#" class="hover:text-gray-900 transition-colors">Link</a>
+        <a href="#" class="hover:text-gray-900 transition-colors">Link</a>
+      </div>
+    </nav>
+
+    <!-- ─── Hero ──────────────────────────────────────────────────────────── -->
+    <main class="max-w-3xl mx-auto px-6 py-20">
+      <h1 class="text-5xl font-bold tracking-tight mb-4">Page Heading</h1>
+      <p class="text-xl text-gray-500 mb-10">
+        Short description of what this page or project does.
+      </p>
+
+      <!-- ─── Alpine.js demo: accordion toggle ─────────────────────────── -->
+      <div x-data="{ open: false }" class="border border-gray-200 rounded-xl overflow-hidden mb-6">
+        <button
+          @click="open = !open"
+          class="w-full flex items-center justify-between px-5 py-4 text-left font-medium hover:bg-gray-50 transition-colors"
+        >
+          <span>Alpine.js toggle (click me)</span>
+          <svg
+            class="w-4 h-4 text-gray-400 transition-transform duration-200"
+            :class="open ? 'rotate-180' : ''"
+            fill="none" stroke="currentColor" viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div x-show="open" x-transition class="px-5 py-4 text-gray-600 border-t border-gray-100">
+          This content is toggled by Alpine.js. Stack is live: Tailwind + Alpine + Vite.
+          Delete this component and start building.
+        </div>
+      </div>
+
+      <!-- ─── CTA ────────────────────────────────────────────────────── -->
+      <a
+        href="#"
+        class="inline-block bg-gray-900 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-700 transition-colors"
+      >
+        Get started
+      </a>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

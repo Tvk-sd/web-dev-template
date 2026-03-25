@@ -1,0 +1,43 @@
+import './style.css'
+
+// ─── Core: Alpine.js ──────────────────────────────────────────────────────────
+import Alpine from 'alpinejs'
+window.Alpine = Alpine
+Alpine.start()
+
+// ─── Core: Supabase ───────────────────────────────────────────────────────────
+import { supabase } from './supabase.js'
+// supabase is now available for data, auth, and storage operations
+// Example: const { data, error } = await supabase.from('table').select('*')
+
+// ─── Opt-in: GSAP (complex animations, scroll triggers, timelines) ────────────
+// Uncomment when this project needs scroll-driven or sequenced animations
+//
+// import { gsap } from 'gsap'
+// import { ScrollTrigger } from 'gsap/ScrollTrigger'
+// gsap.registerPlugin(ScrollTrigger)
+//
+// Example usage:
+// gsap.from('.hero', { opacity: 0, y: 40, duration: 0.8, ease: 'power2.out' })
+// gsap.to('.card', { scrollTrigger: '.card', opacity: 1, y: 0, stagger: 0.1 })
+
+// ─── Opt-in: Motion (lightweight transitions, element entrances) ──────────────
+// Uncomment when this project needs simple, modern animations
+//
+// import { animate, inView } from 'motion'
+//
+// Example usage:
+// animate('.hero', { opacity: [0, 1], y: [20, 0] }, { duration: 0.5 })
+// inView('.card', ({ target }) => animate(target, { opacity: [0, 1] }))
+
+// ─── Opt-in: Masonry (variable-height grid layouts, portfolios) ───────────────
+// Uncomment when this project needs a Pinterest-style image/card grid
+//
+// import Masonry from 'masonry-layout'
+//
+// Example usage:
+// const grid = new Masonry('.grid', {
+//   itemSelector: '.grid-item',
+//   columnWidth: '.grid-sizer',
+//   percentPosition: true
+// })
