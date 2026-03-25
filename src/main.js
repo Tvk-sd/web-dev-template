@@ -10,6 +10,17 @@ import { supabase } from './supabase.js'
 // supabase is now available for data, auth, and storage operations
 // Example: const { data, error } = await supabase.from('table').select('*')
 
+// ─── Core: Lucide Icons ───────────────────────────────────────────────────────
+// Usage: add data-lucide="icon-name" to any element in your HTML
+// Full icon list: lucide.dev/icons
+// Example: <i data-lucide="arrow-right"></i>
+//
+// To keep bundle small, import only the icons this project uses:
+import { createIcons, ArrowRight, ChevronDown, X, Menu, Check } from 'lucide'
+createIcons({ icons: { ArrowRight, ChevronDown, X, Menu, Check } })
+// Add icons here as you use them. Full list: lucide.dev/icons
+// import { Plus, Search, User, ... } from 'lucide'
+
 // ─── Opt-in: Vercel Analytics (default tracking — no cookies, no consent banner) ─
 // Uncomment for any project deployed to Vercel
 //
