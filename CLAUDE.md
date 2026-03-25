@@ -10,9 +10,18 @@
 - Deployed to Vercel
 
 ### Opt-ins active in this project
+
+**Analytics** (pick one or combine):
+- [ ] Vercel Analytics — default, no cookies, no consent banner → uncomment in `src/main.js`
+- [ ] GA4 — bigger projects needing event tracking/funnels → uncomment in `index.html`, add Measurement ID
+- [ ] PostHog — session recording, heatmaps, UX depth → uncomment in `src/main.js`, add project key
+
+**Animation / layout:**
 - [ ] GSAP — uncomment in `src/main.js`
 - [ ] Motion — uncomment in `src/main.js`
 - [ ] Masonry — uncomment in `src/main.js`
+
+**Content / backend:**
 - [ ] Sanity CMS — add if content management is needed
 
 ## Key files

@@ -10,6 +10,21 @@ import { supabase } from './supabase.js'
 // supabase is now available for data, auth, and storage operations
 // Example: const { data, error } = await supabase.from('table').select('*')
 
+// ─── Opt-in: Vercel Analytics (default tracking — no cookies, no consent banner) ─
+// Uncomment for any project deployed to Vercel
+//
+// import { inject } from '@vercel/analytics'
+// inject()
+
+// ─── Opt-in: PostHog (session recording, heatmaps, funnels — when UX matters) ──
+// Uncomment when you need to understand how users interact with the UI
+//
+// import posthog from 'posthog-js'
+// posthog.init('YOUR_POSTHOG_KEY', {
+//   api_host: 'https://eu.i.posthog.com',   // EU data residency
+//   session_recording: { enabled: true },
+// })
+
 // ─── Opt-in: GSAP (complex animations, scroll triggers, timelines) ────────────
 // Uncomment when this project needs scroll-driven or sequenced animations
 //
