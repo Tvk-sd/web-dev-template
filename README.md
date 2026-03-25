@@ -1,19 +1,19 @@
 # Web Dev Template
 
-A personal baseline for web projects — prototypes, MVPs, landing pages, and full web apps. Deliberately lightweight: no framework, no component model, no build complexity beyond what's necessary.
+A personal baseline for web projects — prototypes, MVPs, landing pages, and full web apps. Built on Astro for file-based routing and component layouts, with Alpine.js for interactivity and Tailwind CSS for styling.
 
 ## Stack
 
 | Layer | Tool | Notes |
 |---|---|---|
-| Structure | HTML | Semantic, readable, no JSX |
+| Framework | Astro | File-based routing, component layouts, static output |
 | Styling | Tailwind CSS v4 | Utility-first, no custom CSS files |
 | Interactivity | Alpine.js | JS behaviour in HTML attributes |
 | Icons | Lucide | Named imports — add as needed |
-| Fonts | Google Fonts (Inter) | Swap per project in `index.html` |
+| Fonts | Google Fonts (Inter) | Swap per project in `src/layouts/Base.astro` |
 | Data & Auth | Supabase | PostgreSQL + Auth + Storage via API |
-| Build | Vite | Live reload, fast production builds |
-| Deploy | Vercel | Git push → live |
+| Build | Astro (Vite) | Live reload, fast static production builds |
+| Deploy | Vercel | Git push → live, auto-detects Astro |
 
 ### Opt-ins (pre-wired, uncomment when needed)
 
@@ -55,39 +55,72 @@ A personal baseline for web projects — prototypes, MVPs, landing pages, and fu
    ```bash
    npm run dev
    ```
-   Open `localhost:5173`.
+   Open `localhost:4321`.
 
 ### Deploy to Vercel
 
-Connect the repo to Vercel. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as environment variables in the Vercel project settings. Every push to `main` deploys automatically.
+Connect the repo to Vercel. Vercel auto-detects Astro and runs `astro build` — no config needed. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as environment variables in the Vercel project settings. Every push to `main` deploys automatically.
 
 ---
 
 ## Project structure
 
 ```
-├── index.html          # Entry point — SEO meta, fonts, GA4 opt-in
+├── astro.config.mjs          # Astro config — Tailwind plugin, static output
+├── tsconfig.json             # Astro base TypeScript config
 ├── src/
-│   ├── main.js         # Alpine init, Supabase, icons, analytics opt-ins
-│   ├── supabase.js     # Supabase client (reads from .env)
-│   └── style.css       # Tailwind entry + base font
-├── CLAUDE.md           # AI context — fill in per project
-├── HANDOFF.md          # Handoff state — current status, next steps
-├── .env.example        # Environment variable template
-└── vercel.json         # SPA routing for Vercel
+│   ├── layouts/
+│   │   └── Base.astro        # HTML shell — head, meta, fonts, Alpine init
+│   ├── pages/
+│   │   └── index.astro       # Entry page — add more pages here
+│   ├── components/
+│   │   └── Nav.astro         # Navigation — update per project
+│   ├── scripts/
+│   │   └── main.js           # Supabase, Lucide icons, analytics opt-ins
+│   ├── lib/
+│   │   └── supabase.js       # Supabase client (reads from .env)
+│   └── styles/
+│       └── global.css        # Tailwind entry + base font
+├── CLAUDE.md                 # AI context — fill in per project
+├── HANDOFF.md                # Handoff state — current status, next steps
+└── .env.example              # Environment variable template
 ```
 
 ### Per-project setup checklist
 
 When you clone this template for a new project:
 
-- [ ] Update `<title>` and SEO meta block in `index.html`
-- [ ] Set the Google Font (default: Inter)
+- [ ] Update `title` and `description` props in `src/pages/index.astro`
+- [ ] Update nav links and brand name in `src/components/Nav.astro`
+- [ ] Set the Google Font (default: Inter) in `src/layouts/Base.astro`
 - [ ] Fill in `CLAUDE.md` — project name, goal, key decisions
 - [ ] Fill in `.env` — Supabase credentials
-- [ ] Activate analytics opt-in in `src/main.js` or `index.html`
-- [ ] Add Lucide icons to the import list in `src/main.js` as you use them
+- [ ] Activate analytics opt-in in `src/scripts/main.js` or `src/layouts/Base.astro`
+- [ ] Add Lucide icons to the import list in `src/scripts/main.js` as you use them
 - [ ] Connect repo to Vercel, set env vars
+
+---
+
+## Adding pages
+
+Create a new `.astro` file in `src/pages/` — it becomes a route automatically:
+
+```
+src/pages/about.astro   →   /about
+src/pages/work.astro    →   /work
+```
+
+Each page imports the `Base` layout:
+
+```astro
+---
+import Base from '../layouts/Base.astro'
+---
+
+<Base title="About" description="About this project.">
+  <!-- page content -->
+</Base>
+```
 
 ---
 
@@ -100,7 +133,7 @@ Icons use [Lucide](https://lucide.dev/icons). Add them to any HTML element:
 <i data-lucide="user" class="w-5 h-5 text-gray-500"></i>
 ```
 
-Add new icons to the import in `src/main.js`:
+Add new icons to the import in `src/scripts/main.js`:
 
 ```js
 import { createIcons, ArrowRight, User, Plus } from 'lucide'
@@ -111,7 +144,7 @@ createIcons({ icons: { ArrowRight, User, Plus } })
 
 ## When to switch to Next.js / React
 
-This stack is intentional — not a stepping stone. Vanilla HTML + Alpine is readable, debuggable, and fast to build with. But there are clear signals when a project outgrows it:
+This stack is intentional — not a stepping stone. Astro + Alpine is readable, fast, and handles most project types well. But there are clear signals when a project outgrows it:
 
 ### Switch when...
 
@@ -121,8 +154,8 @@ If you're handing off to developers who work in React day-to-day, match their st
 **The UI has complex shared state**
 Alpine handles isolated component state well. When state needs to flow across many parts of the page — a shopping cart, a multi-step form with live validation, a real-time dashboard — React's component model earns its complexity.
 
-**You need SSR or SSG for SEO on dynamic content**
-Static pages (landing pages, portfolio) are fine here. If pages are generated from data and need to rank in search, Next.js server-side rendering gives you control that Vite + Supabase can't easily match.
+**You need dynamic SSR**
+Astro handles SSG natively (and SSR with an adapter). If pages need server-side rendering on every request with complex auth or personalisation, Next.js gives you more control.
 
 **The component library matters**
 Most UI component libraries (shadcn/ui, Radix, Chakra) are React-only. If a project depends on one of these, this stack isn't the right fit.
@@ -144,4 +177,4 @@ React's explicit component structure scales better across large teams and long t
 
 ## Why not WordPress or Kirby?
 
-Both are PHP-based and own their own templating system, which conflicts with this Vite frontend. For projects that need a CMS (editorial content, pages a client edits), [Sanity](https://sanity.io) is the right add-on — it's headless, delivers content via API, and integrates natively with Vercel.
+Both are PHP-based and own their own templating system. For projects that need a CMS (editorial content, pages a client edits), [Sanity](https://sanity.io) is the right add-on — it's headless, delivers content via API, and integrates natively with Vercel.
