@@ -1,12 +1,5 @@
-import './style.css'
-
-// ─── Core: Alpine.js ──────────────────────────────────────────────────────────
-import Alpine from 'alpinejs'
-window.Alpine = Alpine
-Alpine.start()
-
 // ─── Core: Supabase ───────────────────────────────────────────────────────────
-import { supabase } from './supabase.js'
+import { supabase } from '../lib/supabase.js'
 // supabase is now available for data, auth, and storage operations
 // Example: const { data, error } = await supabase.from('table').select('*')
 

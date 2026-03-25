@@ -1,0 +1,74 @@
+---
+import Nav from '../components/Nav.astro'
+import '../styles/global.css'
+
+interface Props {
+  title?: string
+  description?: string
+}
+
+const {
+  title = 'Project Name',
+  description = 'Short description of this project — shown in search results.',
+} = Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+
+    <!-- ─── SEO & Open Graph ─────────────────────────────────────────────────
+    Fill in before launch. og:image should be an absolute URL (1200×630px).
+    ──────────────────────────────────────────────────────────────────────── -->
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://yourdomain.com/og-image.png" />
+    <meta property="og:url" content="https://yourdomain.com" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://yourdomain.com/og-image.png" />
+
+    <!-- ─── Google Fonts ─────────────────────────────────────────────────────
+    Default: Inter. Swap family name to change font for this project.
+    Find fonts at fonts.google.com — update both links and the CSS variable.
+    ──────────────────────────────────────────────────────────────────────── -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- ─── Opt-in: GA4 (bigger projects needing event tracking + funnels) ───
+    Replace G-XXXXXXXXXX with your Measurement ID from analytics.google.com.
+    Requires a cookie consent banner for EU/Germany audiences.
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    ─────────────────────────────────────────────────────────────────────────── -->
+  </head>
+  <body class="bg-white text-gray-900 antialiased">
+
+    <Nav />
+    <slot />
+
+    <!-- ─── Alpine.js ────────────────────────────────────────────────────── -->
+    <script>
+      import Alpine from 'alpinejs'
+      window.Alpine = Alpine
+      Alpine.start()
+    </script>
+
+    <!-- ─── Scripts (Lucide icons + opt-ins) ─────────────────────────────── -->
+    <script src="/src/scripts/main.js"></script>
+  </body>
+</html>
